@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.playgama/developer-cabinet",
   "title": "Playgama Developer Console",
-  "description": "Manage Playgama HTML5 games, builds, telemetry, leaderboards, sandbox testing, and catalog updates.",
-  "version": "1.12.0",
+  "description": "Manage Playgama HTML5 games, builds, telemetry, leaderboards, qualification, and catalog updates.",
+  "version": "1.13.0",
   "websiteUrl": "https://playgama.com/mcp/",
   "icons": [
     {
