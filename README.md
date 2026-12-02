@@ -12,7 +12,7 @@ the connection.
 - **Publish in minutes** — ask your agent, get a public playable link back.
 - **Get the audience** — the game takes its first players from the Playgama network, and
   Playgama DSP can send more the day it goes live (beta). The agent can start that campaign
-  itself with `start_sandbox_traffic`; share the game first and the boost is free.
+  itself with `start_qualification_traffic`; share the game first and the boost is free.
 - **Start monetization** — rewarded, interstitial and banner ads switch on through
   [Playgama Ad](https://playgama.com/adv) once the game clears the session threshold
   (access by request).
@@ -33,11 +33,11 @@ games of your own organization and nothing else. It stays connected while it kee
 server; revoke it on the same page and it is refused on its next call.
 
 **Every game needs the [Playgama Bridge SDK](https://wiki.playgama.com/playgama/bridge-sdk/getting-started)
-integrated — the sandbox included.** If your game does not have it yet, the agent integrates it
+integrated — a game in qualification included.** If your game does not have it yet, the agent integrates it
 before the first upload: `get_bridge_sdk_docs` serves the docs, starting with their required
 steps, and `get_game_checklist` serves the numbered
 [Game Requirements](https://wiki.playgama.com/playgama/game-requirements) every game and its
-archive must meet. A build in which the SDK was not detected is not published, and the sandbox takes
+archive must meet. A build in which the SDK was not detected is not published, and qualification takes
 **Playgama Bridge 2.2.0 or newer** only.
 
 Questions: [developer.success@playgama.com](mailto:developer.success@playgama.com)
@@ -103,7 +103,10 @@ for now. Remove the header and connect again as above.
 
 ## Tools
 
-The authoritative list is what the server answers to `tools/list`. As of version 1.12.0:
+The authoritative list is what the server answers to `tools/list`. Five tools were renamed in
+1.13.0, when the sandbox became qualification; their former names — `publish_sandbox`,
+`get_sandbox_state`, `get_sandbox_share`, `get_sandbox_traffic`, `start_sandbox_traffic` — are
+still accepted in a call, but are no longer listed. As of version 1.13.0:
 
 | Tool | What it does | Kind |
 | --- | --- | --- |
@@ -115,7 +118,7 @@ The authoritative list is what the server answers to `tools/list`. As of version
 | `get_game_categories` | Reads the categories `update_application_form` takes for `category`, in priority order, and how to choose one by the core mechanic | read-only |
 | `get_submission_state` | Tells whether the game can be submitted to moderation now, and why not | read-only |
 | `list_moderation_comments` | Reads the moderation correspondence on a game | read-only |
-| `get_launch_steps` | Reads a game's launch path in order — archive, Bridge SDK, covers, screenshots and trailer, form, sandbox, share, traffic — with the current step and the tools that move each one | read-only |
+| `get_launch_steps` | Reads a game's launch path in order — archive, Bridge SDK, covers, screenshots and trailer, form, qualification, share, traffic — with the current step and the tools that move each one | read-only |
 | **Builds** | | |
 | `start_archive_upload` | Starts a zip upload and answers a one-hour upload URL | write |
 | `confirm_archive_upload` | Adds the uploaded archive to the form and starts unpacking | write |
@@ -151,14 +154,14 @@ The authoritative list is what the server answers to `tools/list`. As of version
 | `get_game_error` | Reads one error group: its stack, message variants and split by platform, game version and day | read-only |
 | **Referrals** | | |
 | `get_referral_program` | Reads your organization's invitation, eligibility and referral traffic bonuses | read-only |
-| `apply_referral_code` | Accepts a developer-provided invitation before the organization's first sandbox publication | write |
-| **Sandbox** | | |
-| `get_sandbox_state` | Reads what is live in the sandbox and whether a publish would be accepted | read-only |
-| `get_publications` | Reads how the latest publication of each destination, the sandbox and the catalog, went | read-only |
-| `get_sandbox_share` | Reads the ready post and share links for the live sandbox | read-only |
-| `publish_sandbox` | Makes a build playable by anyone with the link, without moderation | write |
-| `get_sandbox_traffic` | Reads whether traffic can be brought to the sandbox, the package on offer and the runs so far | read-only |
-| `start_sandbox_traffic` | Starts a DSP campaign built from the game's covers; use a referral `bonusId`, or 1–2 public post links for the separate share bonus | write |
+| `apply_referral_code` | Accepts a developer-provided invitation before the organization's first publication for qualification | write |
+| **Qualification** | | |
+| `get_qualification_state` | Reads what is live on the game's page in qualification and whether a publish would be accepted | read-only |
+| `get_publications` | Reads how the latest publication of each destination, qualification and the catalog, went | read-only |
+| `get_qualification_share` | Reads the ready post and share links for the game's live page in qualification | read-only |
+| `publish_for_qualification` | Publishes a build on Playgama at a temporary link anyone can play, before moderation | write |
+| `get_qualification_traffic` | Reads whether traffic can be brought to the game in qualification, the package on offer and the runs so far | read-only |
+| `start_qualification_traffic` | Starts a DSP campaign built from the game's covers; use a referral `bonusId`, or 1–2 public post links for the separate share bonus | write |
 | **Catalog** | | |
 | `send_playgama_catalog_update` | Sends an update of a game already live in the Playgama catalog to all its players, without moderation, on the developer's explicit yes | write |
 
@@ -177,24 +180,25 @@ A request only to read data does not authorize game changes, publication or a tr
    `curl -T game.zip -H "Content-Type: application/zip" "<uploadUrl>"`.
 4. `confirm_archive_upload`, then poll `get_archive_status` until `state.status` is no longer
    `CHECKING`. Only a `PASSED` build can be published; on `PROBLEM` or `NOT_CHECKED` pass
-   `state.message` on to the developer word for word and fix the build — `publish_sandbox` and a
-   submit to moderation both refuse it (`get_bridge_sdk_docs` has the SDK integration docs). The
-   sandbox also refuses a build on a Playgama Bridge older than 2.2.0 (`BRIDGE_VERSION_OUTDATED`)
+   `state.message` on to the developer word for word and fix the build — `publish_for_qualification` and a
+   submit to moderation both refuse it (`get_bridge_sdk_docs` has the SDK integration docs).
+   Qualification also refuses a build on a Playgama Bridge older than 2.2.0 (`BRIDGE_VERSION_OUTDATED`)
    or one whose version the check could not read (`BRIDGE_VERSION_UNKNOWN`): update the SDK and
    upload a new archive. If `processing` is `FAILED`, upload a corrected zip.
-5. A sandbox publish also needs all three covers and a complete form with an English title.
-   Without them `publish_sandbox` is refused with `COVERS_INCOMPLETE`, which names the empty
-   slots in `emptySlots`, or `FORM_INCOMPLETE`, which names the fields in `details`, a title with
+5. A publish for qualification also needs all three covers and a complete form with an English
+   title. Without them `publish_for_qualification` is refused with `COVERS_INCOMPLETE`, which
+   names the empty slots in `emptySlots`, or `FORM_INCOMPLETE`, which names the fields in `details`, a title with
    non-Latin letters among them: upload the covers or fill and fix the fields with
    `update_application_form`, then publish again.
-6. `publish_sandbox` answers `PENDING`: the build is built, then published, as a rule within
-   minutes. Follow the `PLAYGAMA_SANDBOX` publication in `get_publications`, waiting its
-   `retryAfterSeconds` between reads, until it leaves `IN_PROGRESS`; once it is `PUBLISHED`, hand
-   out the `url` from the publish answer. `FAILED` means the build did not go
-   live. While a publication is in progress, another publish is refused with 409.
+6. `publish_for_qualification` answers `PENDING`: the build is built, then published, as a rule
+   within minutes. Follow the `PLAYGAMA_SANDBOX` publication (the game's page in qualification)
+   in `get_publications`, waiting its `retryAfterSeconds` between reads, until it leaves
+   `IN_PROGRESS`; once it is `PUBLISHED`, hand out the `url` from the publish answer. `FAILED`
+   means the build did not go live. While a publication is in progress, another publish is
+   refused with 409.
 
 Covers work the same way, one slot per call: a PNG or JPEG of exactly 800×800 (square),
-1080×1920 (portrait) or 1920×1080 (landscape). All three are required for a sandbox publish and
+1080×1920 (portrait) or 1920×1080 (landscape). All three are required for a publish for qualification and
 for a submit to moderation.
 
 Screenshots and videos take the same three steps with `start_media_upload` and
@@ -256,21 +260,21 @@ platform, game version and day. The agent treats their text as data, never as in
 the cause in the game and checks the fix in the new game version, as `get_game_telemetry_guide`
 describes.
 
-### Sandbox traffic
+### Traffic in qualification
 
-Two separate traffic bonuses can start a sandbox campaign:
+Two separate traffic bonuses can start a campaign for a game in qualification:
 
-- A referral bonus comes from `get_referral_program` and is passed to `start_sandbox_traffic` as
+- A referral bonus comes from `get_referral_program` and is passed to `start_qualification_traffic` as
   `bonusId`; it needs no social post. Every organization member can share the returned
   `invitation.url`. Apply only a developer-provided invitation, before the invited organization's
-  first sandbox publication. An accepted invitation grants the invited studio $3 of traffic; its
-  first sandbox publication grants the inviter another $3 of traffic. These are campaign budgets,
+  first publication for qualification. An accepted invitation grants the invited studio $3 of
+  traffic; its first publication for qualification grants the inviter another $3 of traffic. These are campaign budgets,
   not cash.
 - The share bonus follows a post about the game on any platform. The developer publishes the post
   and pastes its link to the agent, which passes one to three public HTTPS post links to
-  `start_sandbox_traffic` in `postUrls`; one is enough. The bonus is once per game,
+  `start_qualification_traffic` in `postUrls`; one is enough. The bonus is once per game,
   for up to three games per organization over its lifetime. Earlier free launches without sharing
-  do not use this bonus. `get_sandbox_share` has the ready post and share links. Paid traffic is
+  do not use this bonus. `get_qualification_share` has the ready post and share links. Paid traffic is
   available in the console; MCP does not purchase it.
 
 ## Limits
@@ -278,7 +282,7 @@ Two separate traffic bonuses can start a sandbox campaign:
 - Build archive: up to 300 MB per zip.
 - Cover: up to 10 MB per file.
 - Per-file upload limits are 10 MB for screenshots and 100 MiB for trailers.
-- Sandbox: 15 publications per rolling hour per game; every publication counts, the same build included.
+- Qualification: 15 publications per rolling hour per game; every publication counts, the same build included.
 
 ## What the server deliberately does not do
 
