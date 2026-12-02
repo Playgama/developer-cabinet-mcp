@@ -277,7 +277,7 @@ Two separate traffic bonuses can start a sandbox campaign:
 
 - Build archive: up to 300 MB per zip.
 - Cover: up to 10 MB per file.
-- Screenshot: up to 10 MB per file; trailer and other videos: up to 200 MB per file.
+- Screenshots are limited to 10 MB per file, trailers to 100 MiB, and other videos to 200 MiB per file.
 - Sandbox: 15 publications per rolling hour per game; every publication counts, the same build included.
 
 ## What the server deliberately does not do
