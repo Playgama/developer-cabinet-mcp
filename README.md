@@ -281,7 +281,7 @@ Two separate traffic bonuses can start a campaign for a game in qualification:
 
 - Build archive: up to 300 MB per zip.
 - Cover: up to 10 MB per file.
-- Screenshot: up to 10 MB per file; trailer and other videos: up to 200 MB per file.
+- Per-file upload limits are 10 MB for screenshots and 100 MiB for trailers.
 - Qualification: 15 publications per rolling hour per game; every publication counts, the same build included.
 
 ## What the server deliberately does not do
