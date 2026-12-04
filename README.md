@@ -216,7 +216,8 @@ and only while the game there shows no video; other videos stay in the console.
 
 A game already live in the Playgama catalog can take an update without moderation; a first
 publication and every other platform still go through moderation, which the developer submits in
-the console.
+the console; a game in qualification also goes there automatically once it meets its targets,
+unless the developer turned that off on its card in the console.
 
 1. `get_submission_state` with the build's `archiveId` and `reviewType: AUTO` says whether the
    update would be refused, and why.
@@ -291,7 +292,9 @@ check. A game that does not pass gets the boost back.
 
 These stay human actions in the console:
 
-- submitting a game to moderation;
+- submitting a game to moderation (a game that meets its qualification targets goes to review
+  automatically, unless the developer turned that off — the agent reads that choice in
+  `get_qualification_state`, but cannot change it);
 - deleting anything — leaderboards, or archives and covers from the form;
 - rolling a game back to its latest release;
 - reading payouts;
