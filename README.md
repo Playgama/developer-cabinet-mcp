@@ -277,6 +277,9 @@ Two separate traffic bonuses can start a campaign for a game in qualification:
   do not use this bonus. `get_qualification_share` has the ready post and share links. Paid traffic is
   available in the console; MCP does not purchase it.
 
+A boost of a game that has not passed its content check is accepted and starts by itself after the
+check. A game that does not pass gets the boost back.
+
 ## Limits
 
 - Build archive: up to 300 MB per zip.
