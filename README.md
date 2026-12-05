@@ -202,9 +202,11 @@ Covers work the same way, one slot per call: a PNG or JPEG of exactly 800×800 (
 for a submit to moderation.
 
 Screenshots and videos take the same three steps with `start_media_upload` and
-`confirm_media_upload`: a screenshot is a PNG or JPEG, the trailer and other videos are MP4. A game
-has one trailer; a new one takes the old one out of the form. They are optional: the agent offers
-them once, after the covers. A developer who has none can have the open
+`confirm_media_upload`. Use PNG or JPEG for screenshots, a non-fragmented MP4 for the trailer,
+and MP4 for other videos. If `confirm_media_upload` returns `422` for a fragmented trailer,
+re-export it with fragmentation disabled and start a fresh upload. A game has one trailer.
+A new upload replaces it in the form. The agent offers these optional files once, after the
+covers. A developer who has none can have the open
 [`playgama-game-video`](https://github.com/Playgama/gamedev-skills) skill film a trailer and take
 screenshots from the running game; the agent films only when asked. The Playgama catalog takes
 screenshots carried by an update or submit sent after the upload: its publication adds to the end
