@@ -208,8 +208,8 @@ them once, after the covers. A developer who has none can have the open
 [`playgama-game-video`](https://github.com/Playgama/gamedev-skills) skill film a trailer and take
 screenshots from the running game; the agent films only when asked. For a game live in the
 Playgama catalog the agent offers a trailer once more while the `media` step of `get_launch_steps`
-lists `trailer` in `missingMedia`; it reaches the catalog with the next submit to moderation, which
-the developer sends in the console. The Playgama catalog takes
+lists `trailer` in `missingMedia`; it appears in the catalog only after a moderator publishes a
+submit the developer sends in the console after the upload. The Playgama catalog takes
 screenshots carried by an update or submit sent after the upload: its publication adds to the end
 of the game's gallery the ones whose delivery the console has not confirmed yet. The trailer reaches
 the catalog only with a submit sent after the upload that a moderator publishes, only up to 100 MiB
