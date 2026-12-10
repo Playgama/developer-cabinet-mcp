@@ -106,7 +106,7 @@ for now. Remove the header and connect again as above.
 The authoritative list is what the server answers to `tools/list`. Five tools were renamed in
 1.13.0, when the sandbox became qualification; their former names — `publish_sandbox`,
 `get_sandbox_state`, `get_sandbox_share`, `get_sandbox_traffic`, `start_sandbox_traffic` — are
-still accepted in a call, but are no longer listed. As of version 1.13.0:
+still accepted in a call, but are no longer listed. As of version 1.14.0:
 
 | Tool | What it does | Kind |
 | --- | --- | --- |
@@ -164,6 +164,8 @@ still accepted in a call, but are no longer listed. As of version 1.13.0:
 | `start_qualification_traffic` | Starts a DSP campaign built from the game's covers; use a referral `bonusId`, or 1–2 public post links for the separate share bonus | write |
 | **Catalog** | | |
 | `send_playgama_catalog_update` | Sends an update of a game already live in the Playgama catalog to all its players, without moderation, on the developer's explicit yes | write |
+| **Feedback** | | |
+| `report_feedback` | Sends the Playgama team a missing feature, a bug, a docs gap or friction the agent met while working; changes nothing in your games | write |
 
 Every write tool is annotated `destructiveHint: true`; clients decide how to use that hint when requesting confirmation.
 

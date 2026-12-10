@@ -3,7 +3,7 @@
   "name": "com.playgama/developer-cabinet",
   "title": "Playgama Developer Console",
   "description": "Manage Playgama HTML5 games, builds, telemetry, leaderboards, qualification, and catalog updates.",
-  "version": "1.13.0",
+  "version": "1.14.0",
   "websiteUrl": "https://playgama.com/mcp/",
   "icons": [
     {
@@ -42,7 +42,7 @@
           "web-games",
           "playgama"
         ],
-        "toolCount": 41,
+        "toolCount": 42,
         "toolsReferenceUrl": "https://wiki.playgama.com/playgama/mcp/tools"
       }
     }
