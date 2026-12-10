@@ -206,9 +206,15 @@ for a submit to moderation.
 Screenshots and videos take the same three steps with `start_media_upload` and
 `confirm_media_upload`: a screenshot is a PNG or JPEG, the trailer and other videos are MP4. A game
 has one trailer; a new one takes the old one out of the form. They are optional: the agent offers
-them once, after the covers. A developer who has none can have the open
-[`playgama-game-video`](https://github.com/Playgama/gamedev-skills) skill film a trailer and take
-screenshots from the running game; the agent films only when asked. The Playgama catalog takes
+them once, after the covers. The catalog shows the trailer's first 6 seconds without sound, so
+the trailer opens straight on gameplay, with no logo, title or menu first. A developer who has none
+can have the `scripts/film.mjs` of the open
+[`playgama-game-video`](https://github.com/Playgama/gamedev-skills) skill film such a clip and take
+screenshots from the running game; the skill's trailer format opens on a logo, so it does not fit
+here. The agent films only when asked. For a game live in the
+Playgama catalog the agent offers a trailer once more while the `media` step of `get_launch_steps`
+lists `trailer` in `missingMedia`; it appears in the catalog only after a moderator publishes a
+submit the developer sends in the console after the upload. The Playgama catalog takes
 screenshots carried by an update or submit sent after the upload: its publication adds to the end
 of the game's gallery the ones whose delivery the console has not confirmed yet. The trailer reaches
 the catalog only with a submit sent after the upload that a moderator publishes, only up to 100 MiB
