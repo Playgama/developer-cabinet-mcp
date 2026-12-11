@@ -281,7 +281,9 @@ Two separate traffic bonuses can start a campaign for a game in qualification:
   available in the console; MCP does not purchase it.
 
 A boost of a game that has not passed its content check is accepted and starts by itself after the
-check. A game that does not pass gets the boost back.
+check. If a reviewer cannot get to gameplay in the live build (`contentCheck: LOAD_FAILED` in
+`get_qualification_state`), the boost waits until a fixed build is published and passes the check;
+a game restricted at the check gets the boost back.
 
 ## Limits
 
