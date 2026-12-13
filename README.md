@@ -154,7 +154,7 @@ still accepted in a call, but are no longer listed. As of version 1.14.0:
 | `get_game_error` | Reads one error group: its stack, message variants and split by platform, game version and day | read-only |
 | **Referrals** | | |
 | `get_referral_program` | Reads your organization's invitation, eligibility and referral traffic bonuses | read-only |
-| `apply_referral_code` | Accepts a developer-provided invitation before the organization's first publication for qualification | write |
+| `apply_referral_code` | Accepts a developer-provided invitation before the organization's first published game, for qualification or in the catalog | write |
 | **Qualification** | | |
 | `get_qualification_state` | Reads what is live on the game's page in qualification and whether a publish would be accepted | read-only |
 | `get_publications` | Reads how the latest publication of each destination, qualification and the catalog, went | read-only |
@@ -270,9 +270,12 @@ Two separate traffic bonuses can start a campaign for a game in qualification:
 - A referral bonus comes from `get_referral_program` and is passed to `start_qualification_traffic` as
   `bonusId`; it needs no social post. Every organization member can share the returned
   `invitation.url`. Apply only a developer-provided invitation, before the invited organization's
-  first publication for qualification. An accepted invitation grants the invited studio $3 of
-  traffic; its first publication for qualification grants the inviter another $3 of traffic. These are campaign budgets,
-  not cash.
+  first published game, for qualification or in the catalog. An accepted invitation grants the
+  invited studio a traffic bonus at once; when its first game is accepted into the Playgama catalog
+  after moderation, the inviter gets five traffic bonuses. A publication for qualification earns the
+  inviter nothing. `program` in the answer states how many bonuses each side gets and about how
+  many gameplays each aims at; every bonus carries its own `expectedGameplays`. These are traffic
+  campaigns, not cash and not a guaranteed number of players.
 - The share bonus follows a post about the game on any platform. The developer publishes the post
   and pastes its link to the agent, which passes one to three public HTTPS post links to
   `start_qualification_traffic` in `postUrls`; one is enough. The bonus is once per game,
