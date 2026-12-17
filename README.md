@@ -172,6 +172,17 @@ Every write tool is annotated `destructiveHint: true`; clients decide how to use
 For a launch workflow, agents start with `get_launch_steps` and read it again after each step.
 A request only to read data does not authorize game changes, publication or a traffic campaign.
 
+### QA before publication
+
+The agent asks two separate questions for each archive.
+
+1. Should it test the selected build? It waits for yes or no. For a first release it recommends
+   a full run. For an update it focuses on the changes. If you agree, it uses
+   `get_archive_qa_tool_link` with `mode: agent` and reports findings and blocked checks in chat.
+   This check does not grant certification.
+2. After the results or an explicit decision to skip QA, should it publish that build?
+   Only a separate yes authorizes publication. Changing the archive restarts both questions.
+
 ### Uploading a build
 
 1. Read `get_game_checklist` and check the game and the zip against each requirement by its
@@ -191,8 +202,10 @@ A request only to read data does not authorize game changes, publication or a tr
    title. Without them `publish_for_qualification` is refused with `COVERS_INCOMPLETE`, which
    names the empty slots in `emptySlots`, or `FORM_INCOMPLETE`, which names the fields in `details`, a title with
    non-Latin letters among them: upload the covers or fill and fix the fields with
-   `update_application_form`, then publish again.
-6. `publish_for_qualification` answers `PENDING`: the build is built, then published, as a rule
+   `update_application_form`.
+6. Follow [QA before publication](#qa-before-publication). Before asking for publication approval,
+   explain that anyone with the temporary link can play the selected build before moderation.
+7. `publish_for_qualification` answers `PENDING`: the build is built, then published, as a rule
    within minutes. Follow the `PLAYGAMA_SANDBOX` publication (the game's page in qualification)
    in `get_publications`, waiting its `retryAfterSeconds` between reads, until it leaves
    `IN_PROGRESS`; once it is `PUBLISHED`, hand out the `url` from the publish answer. `FAILED`
@@ -223,9 +236,10 @@ unless the developer turned that off on its card in the console.
 
 1. `get_submission_state` with the build's `archiveId` and `reviewType: AUTO` says whether the
    update would be refused, and why.
-2. The agent then asks the developer once, naming the game, the build and that every catalog
-   player gets it with no moderator checking it first, and goes on only on their explicit yes to
-   this update, without asking again. The update carries the covers, and the screenshots whose
+2. The agent asks about [QA for this archive](#qa-before-publication) and waits for the
+   developer's decision. After reporting the results or an explicit skip, it asks for publication
+   approval once. It names the game and build, explains that all catalog players receive the
+   update without moderation and waits for an explicit yes to this update. The update carries the covers, and the screenshots whose
    delivery the console has not confirmed yet, added to the end of the gallery; it does not carry
    the trailer or videos, and `updateNote` does not name them.
 3. `send_playgama_catalog_update` takes the build and a required `updateNote` — what players will
