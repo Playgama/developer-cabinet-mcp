@@ -172,6 +172,12 @@ Every write tool is annotated `destructiveHint: true`; clients decide how to use
 For a launch workflow, agents start with `get_launch_steps` and read it again after each step.
 A request only to read data does not authorize game changes, publication or a traffic campaign.
 
+### Play an uploaded build
+
+Once `processing` is `DONE`, ask for a QA Tool link. For debugging, call `get_archive_qa_tool_link`
+without `mode` to keep the QA panel visible. For mobile play or performance checks, use
+`mode: headless` to open the game without the panel.
+
 ### QA before publication
 
 The agent asks two separate questions for each archive.
