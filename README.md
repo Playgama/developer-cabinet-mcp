@@ -172,11 +172,12 @@ Every write tool is annotated `destructiveHint: true`; clients decide how to use
 For a launch workflow, agents start with `get_launch_steps` and read it again after each step.
 A request only to read data does not authorize game changes, publication or a traffic campaign.
 
-### Play without the QA panel
+### Choose a QA Tool mode
 
 Use `get_local_game_qa_tool_link` for a game URL or `get_archive_qa_tool_link` for an uploaded build
-once `processing` is `DONE`. Omit `mode` for debugging. For mobile play or performance checks, use
-`mode: headless` to open the game without the panel.
+once `processing` is `DONE`. Omit `mode` for the standard QA interface. Use `mode: headless` to play
+without the panel, `mode: certification` for the interactive checklist and Bridge startup log,
+or `mode: agent` for automated checks.
 
 ### QA before publication
 
