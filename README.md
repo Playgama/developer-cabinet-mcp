@@ -118,7 +118,7 @@ still accepted in a call, but are no longer listed. As of version 1.14.0:
 | `get_game_categories` | Reads the categories `update_application_form` takes for `category`, in priority order, and how to choose one by the core mechanic | read-only |
 | `get_submission_state` | Tells whether the game can be submitted to moderation now, and why not | read-only |
 | `list_moderation_comments` | Reads the moderation correspondence on a game | read-only |
-| `get_launch_steps` | Reads a game's launch path in order — archive, Bridge SDK, covers, screenshots and trailer, form, qualification, share, traffic — with the current step and the tools that move each one | read-only |
+| `get_launch_steps` | Reads a game's launch path in order — archive, Bridge SDK, covers, screenshots and videos, form, qualification, share, traffic — with the current step and the tools that move each one | read-only |
 | **Builds** | | |
 | `start_archive_upload` | Starts a zip upload and answers a one-hour upload URL | write |
 | `confirm_archive_upload` | Adds the uploaded archive to the form and starts unpacking | write |
@@ -226,13 +226,25 @@ for a submit to moderation.
 Screenshots and videos take the same three steps with `start_media_upload` and
 `confirm_media_upload`: a screenshot is a PNG or JPEG, the trailer and other videos are MP4. A game
 has one trailer; a new one takes the old one out of the form. They are optional: the agent offers
-them once, after the covers. A developer who has none can have the open
-[`playgama-game-video`](https://github.com/Playgama/gamedev-skills) skill film a trailer and take
-screenshots from the running game; the agent films only when asked. The Playgama catalog takes
-screenshots carried by an update or submit sent after the upload: its publication adds to the end
-of the game's gallery the ones whose delivery the console has not confirmed yet. The trailer reaches
-the catalog only with a submit sent after the upload that a moderator publishes, only up to 100 MiB
-and only while the game there shows no video; other videos stay in the console.
+them once, after the covers. The two videos do different jobs:
+
+- A gameplay clip (`video`) is the game's preview in the Playgama catalog. Players can see its first
+  6 seconds without sound, so it is horizontal and opens straight on gameplay, with no logo, title or
+  menu first. The catalog takes the newest `video` that is a non-fragmented MP4 of up to 100 MiB.
+- The trailer is one full horizontal video of up to 60 seconds, where a logo and branding fit. With no
+  gameplay clip to use, it is used as the preview too, so the clip matters most.
+
+A developer who has none can have them made from the running game with the open
+[`playgama-game-video`](https://github.com/Playgama/gamedev-skills) skill: its `scripts/film.mjs`
+films the clip and the screenshots, and its trailer format makes the trailer. The agent films only
+when asked. For a game live in the Playgama catalog the agent offers them once more while the `media`
+step of `get_launch_steps` lists `video` or `trailer` in `missingMedia`.
+
+The Playgama catalog takes screenshots carried by an update or submit sent after the upload: its
+publication adds to the end of the game's gallery the ones whose delivery the console has not
+confirmed yet. Videos reach the catalog only with a submit sent after the upload that a moderator
+publishes. The trailer replaces the previous one there; the preview is set only while the game there
+shows no video. Other videos stay in the console.
 
 ### Updating a game live in the catalog
 
