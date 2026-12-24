@@ -198,13 +198,14 @@ The agent asks two separate questions for each archive.
 2. `start_archive_upload` answers `uploadUrl` and `headers`.
 3. PUT the zip to `uploadUrl` with exactly those headers, e.g.
    `curl -T game.zip -H "Content-Type: application/zip" "<uploadUrl>"`.
-4. `confirm_archive_upload`, then poll `get_archive_status` until `state.status` is no longer
-   `CHECKING`. Only a `PASSED` build can be published; on `PROBLEM` or `NOT_CHECKED` pass
+4. Call `confirm_archive_upload` and check `processing` first. Poll `get_archive_status` while it is
+   `PENDING`. On `FAILED`, show `errorMessage` and `errorCode` and upload a corrected zip.
+   On `DONE`, poll until `state.status` leaves `CHECKING`. Only a `PASSED` build can be published; on `PROBLEM` or `NOT_CHECKED` pass
    `state.message` on to the developer word for word and fix the build — `publish_for_qualification` and a
    submit to moderation both refuse it (`get_bridge_sdk_docs` has the SDK integration docs).
    Qualification also refuses a build on a Playgama Bridge older than 2.2.0 (`BRIDGE_VERSION_OUTDATED`)
    or one whose version the check could not read (`BRIDGE_VERSION_UNKNOWN`): update the SDK and
-   upload a new archive. If `processing` is `FAILED`, upload a corrected zip.
+   upload a new archive.
 5. A publish for qualification also needs all three covers and a complete form with an English
    title. Without them `publish_for_qualification` is refused with `COVERS_INCOMPLETE`, which
    names the empty slots in `emptySlots`, or `FORM_INCOMPLETE`, which names the fields in `details`, a title with
@@ -311,7 +312,7 @@ a game restricted at the check gets the boost back.
 
 ## Limits
 
-- Build archive: up to 300 MB per zip.
+- Build archive: up to 300 MB per zip and 10 MB per unpacked `.html` or `.htm` file.
 - Cover: up to 10 MB per file.
 - Per-file upload limits are 10 MB for screenshots and 100 MiB for trailers.
 - Qualification: 15 publications per rolling hour per game; every publication counts, the same build included.
