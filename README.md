@@ -201,8 +201,11 @@ The agent asks two separate questions for each archive.
 4. Call `confirm_archive_upload` and check `processing` first. Poll `get_archive_status` while it is
    `PENDING`. On `FAILED`, show `errorMessage` and `errorCode` and upload a corrected zip.
    On `DONE`, poll until `state.status` leaves `CHECKING`. Only a `PASSED` build can be published; on `PROBLEM` or `NOT_CHECKED` pass
-   `state.message` on to the developer word for word and fix the build — `publish_for_qualification` and a
-   submit to moderation both refuse it (`get_bridge_sdk_docs` has the SDK integration docs).
+   `state.message` on to the developer word for word. Both outcomes block qualification and moderation.
+   On `NOT_CHECKED`, follow the message to retry. The check may have stopped before the SDK
+   could start, so `bridgeSdk: NOT_FOUND` alone does not mean the integration is broken.
+   On `PROBLEM`, fix the reported issue before uploading again. For `BRIDGE_NOT_INITIALIZED`,
+   see `get_bridge_sdk_docs`.
    Qualification also refuses a build on a Playgama Bridge older than 2.2.0 (`BRIDGE_VERSION_OUTDATED`)
    or one whose version the check could not read (`BRIDGE_VERSION_UNKNOWN`): update the SDK and
    upload a new archive.
