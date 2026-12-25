@@ -201,6 +201,8 @@ The agent asks two separate questions for each archive.
 4. `confirm_archive_upload`, then poll `get_archive_status` until `state.status` is no longer
    `CHECKING`. Only a `PASSED` build can be published; on `PROBLEM` or `NOT_CHECKED` pass
    `state.message` on to the developer word for word. Both outcomes block qualification and moderation.
+   A missing Bridge config is allowed only at the exact default path `./playgama-bridge-config.json`.
+   An invalid path or a failed load at any other path returns `BRIDGE_CONFIG_PATH_INVALID`.
    On `NOT_CHECKED`, follow the message to retry. The check may have stopped before the SDK
    could start, so `bridgeSdk: NOT_FOUND` alone does not mean the integration is broken.
    On `PROBLEM`, fix the reported issue before uploading again. For `BRIDGE_NOT_INITIALIZED`,
