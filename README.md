@@ -195,7 +195,7 @@ The agent asks two separate questions for each archive.
 1. Read `get_game_checklist` and check the game and the zip against each requirement by its
    number; fix what fails before uploading. The agent reads the requirements and the SDK required
    steps once already, when it starts work on the game.
-2. `start_archive_upload` answers `uploadUrl` and `headers`.
+2. `start_archive_upload` answers `uploadUrl`, `headers` and `consoleUrl`.
 3. PUT the zip to `uploadUrl` with exactly those headers, e.g.
    `curl -T game.zip -H "Content-Type: application/zip" "<uploadUrl>"`.
 4. Call `confirm_archive_upload` and check `processing` first. Poll `get_archive_status` while it is
@@ -239,6 +239,11 @@ screenshots carried by an update or submit sent after the upload: its publicatio
 of the game's gallery the ones whose delivery the console has not confirmed yet. The trailer reaches
 the catalog only with a submit sent after the upload that a moderator publishes, only up to 100 MiB
 and only while the game there shows no video; other videos stay in the console.
+
+In a chat app (claude.ai, ChatGPT) the code sandbox may not reach the upload host. The agent then
+does not retry: it gives you the files and `consoleUrl`, the game's form in the console. Add the
+files there and press **Save Changes**; until you save, they are not in the game. The agent leaves
+the form alone until you say it is saved, then reads `get_launch_steps` again and carries on.
 
 ### Updating a game live in the catalog
 
